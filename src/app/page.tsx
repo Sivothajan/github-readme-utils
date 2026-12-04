@@ -45,7 +45,7 @@ export default async function Home() {
             className="text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.05]
               font-semibold tracking-[-0.045em]"
           >
-            Streak cards and visitor counters
+            Stats cards, streaks, and visitor counters
           </h1>
           <p
             className="max-w-lg text-base leading-relaxed text-muted-foreground
@@ -56,10 +56,16 @@ export default async function Home() {
           </p>
           <div className="mt-1 flex flex-wrap gap-2.5">
             <Link
-              href="/streak-preview"
+              href="/stats-preview"
               className={buttonVariants({ size: 'lg' })}
             >
-              Build a streak card <ArrowRight data-icon="inline-end" />
+              Build a stats card <ArrowRight data-icon="inline-end" />
+            </Link>
+            <Link
+              href="/streak-preview"
+              className={buttonVariants({ variant: 'outline', size: 'lg' })}
+            >
+              Build a streak card
             </Link>
             <Link
               href="/count-preview"

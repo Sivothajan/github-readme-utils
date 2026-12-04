@@ -13,6 +13,7 @@
         "@octokit/graphql",
         "@t3-oss/env-nextjs",
         "clsx",
+        "github-readme-stats",
         "next",
         "next-themes",
         "react",

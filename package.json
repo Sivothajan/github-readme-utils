@@ -38,6 +38,7 @@
     "@t3-oss/env-nextjs": "^0.13.11",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "github-readme-stats": "github:anuraghazra/github-readme-stats#54a7985aeefda00d5eadb55b80c17c7f976c37d2",
     "lucide-react": "^1.87.0",
     "next": "16.5.0",
     "next-themes": "^0.4.6",

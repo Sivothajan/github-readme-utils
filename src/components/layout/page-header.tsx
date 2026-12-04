@@ -7,6 +7,7 @@ import { ThemeToggle } from '@/components/theme/theme-toggle';
 import { buttonVariants } from '@/components/ui/button';
 
 const tools = [
+  { href: '/stats-preview', label: 'Stats cards' },
   { href: '/streak-preview', label: 'Streak cards' },
   { href: '/count-preview', label: 'Visitor counters' },
 ] as const;
