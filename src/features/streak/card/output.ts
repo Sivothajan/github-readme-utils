@@ -9,6 +9,8 @@ import {
 } from '@/features/streak/card/render-svg';
 import type { CardStats } from '@/features/streak/contribution-types';
 
+export const pngScale = 2;
+
 export async function prepareCardOutput(
   output: string | CardStats,
   params: CardRequestParams

@@ -9,7 +9,9 @@ import type { CardStats } from '@/features/streak/contribution-types';
 import { renderPreview } from '@/features/streak/preview/render-preview';
 
 type Preview =
-  { type: 'svg' | 'json' | 'png'; value: string } | { type: 'error' };
+  | { type: 'svg' | 'json'; value: string }
+  | { type: 'png'; value: string; width: number }
+  | { type: 'error' };
 
 export function StreakPreviewOutput({
   stats,
@@ -29,7 +31,7 @@ export function StreakPreviewOutput({
         if (cancelled) return;
         if (result.type === 'png') {
           objectUrl = URL.createObjectURL(result.blob);
-          setPreview({ type: 'png', value: objectUrl });
+          setPreview({ type: 'png', value: objectUrl, width: result.width });
         } else if (result.type === 'json') {
           setPreview({
             type: 'json',
@@ -65,8 +67,14 @@ export function StreakPreviewOutput({
     );
   }
   if (preview.type === 'png') {
-    // eslint-disable-next-line @next/next/no-img-element
-    return <img alt="Streaks PNG Preview" src={preview.value} />;
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        alt="Streaks PNG Preview"
+        src={preview.value}
+        width={preview.width}
+      />
+    );
   }
   return <div dangerouslySetInnerHTML={{ __html: preview.value }} />;
 }

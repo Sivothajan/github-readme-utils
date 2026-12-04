@@ -186,7 +186,10 @@ documents such as `README.md` and `LICENSE`.
 The streak endpoint uses Octokit GraphQL for GitHub contributions. The endpoint
 and the browser preview share the same card layout and Satori SVG renderer.
 Localized labels stay as SVG text so the host can use its available fonts. PNG
-output uses Sharp on the server and Canvas in the browser.
+output uses Sharp on the server and Canvas in the browser. Both render PNGs at
+twice the configured width and height for sharper display. To display the PNG
+at its configured card size in a README, set the HTML image width to the card
+width.
 
 ### Key Technologies
 

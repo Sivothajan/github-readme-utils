@@ -11,19 +11,10 @@ async function renderCounterFrame() {
         width,
         height,
         borderRadius: 8,
-        overflow: 'hidden',
+        backgroundImage:
+          'linear-gradient(#bbbbbb1a, #0000001a), linear-gradient(90deg, #555 55%, #4c1 55%)',
       }}
-    >
-      <div style={{ width: 110, height, background: '#555' }} />
-      <div style={{ width: 90, height, background: '#4c1' }} />
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundImage: 'linear-gradient(#bbbbbb1a, #0000001a)',
-        }}
-      />
-    </div>,
+    />,
     width,
     height,
     'Profile Views'
