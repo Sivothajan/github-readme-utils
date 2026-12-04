@@ -57,7 +57,10 @@ export default function CountPreview() {
   const url = `${baseUrl}/count${path ? `/${path}` : ''}`;
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 pt-5 sm:px-6 lg:px-8">
+    <main
+      className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 pt-5
+        sm:px-6 lg:px-8"
+    >
       <PageHeader
         active="/count-preview"
         title="Visitor counter builder"
@@ -74,7 +77,10 @@ export default function CountPreview() {
           </a>
         }
       />
-      <div className="grid min-w-0 flex-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-6">
+      <div
+        className="grid min-w-0 flex-1 items-start gap-5
+          lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-6"
+      >
         <Card id="optionsSection" tabIndex={-1} className="scroll-mt-5">
           <CardHeader>
             <CardTitle role="heading" aria-level={2}>

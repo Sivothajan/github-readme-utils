@@ -31,14 +31,26 @@ export default async function Home() {
   ]);
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 pt-5 sm:px-6 lg:px-8">
+    <main
+      className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 pt-5
+        sm:px-6 lg:px-8"
+    >
       <PageHeader />
-      <div className="grid flex-1 items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:py-20">
+      <div
+        className="grid flex-1 items-center gap-10 py-12 sm:py-16
+          lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-12 lg:py-20"
+      >
         <div className="flex min-w-0 flex-col items-start gap-5">
-          <h1 className="text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.05] font-semibold tracking-[-0.045em]">
+          <h1
+            className="text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.05]
+              font-semibold tracking-[-0.045em]"
+          >
             Streak cards and visitor counters
           </h1>
-          <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+          <p
+            className="max-w-lg text-base leading-relaxed text-muted-foreground
+              sm:text-lg"
+          >
             Customize a card for your GitHub README, preview it live, and copy
             the embed you need.
           </p>
@@ -74,12 +86,15 @@ export default async function Home() {
           </CardHeader>
           <CardContent>
             <div
-              className="preview-surface grid min-w-0 place-items-center rounded-lg border p-3 sm:p-6 [&>svg]:h-auto [&>svg]:max-w-full"
+              className="grid min-w-0 place-items-center rounded-lg border
+                preview-surface p-3 sm:p-6 [&>svg]:h-auto [&>svg]:max-w-full"
               dangerouslySetInnerHTML={{ __html: streak.svg }}
             />
           </CardContent>
           <Separator />
-          <CardContent className="flex flex-wrap items-center justify-between gap-3">
+          <CardContent
+            className="flex flex-wrap items-center justify-between gap-3"
+          >
             <h2 className="flex items-center gap-2 font-medium">
               <Eye className="size-4 text-primary" aria-hidden="true" /> Visitor
               counter

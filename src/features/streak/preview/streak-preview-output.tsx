@@ -61,7 +61,10 @@ export function StreakPreviewOutput({
     );
   if (preview.type === 'json') {
     return (
-      <pre className="max-w-full self-start overflow-auto whitespace-pre-wrap font-mono text-xs text-foreground md:text-sm">
+      <pre
+        className="max-w-full self-start overflow-auto font-mono text-xs
+          whitespace-pre-wrap text-foreground md:text-sm"
+      >
         {preview.value}
       </pre>
     );

@@ -19,7 +19,10 @@ const MITLicenseSection = () => {
   const holder = 'Sivothayan Sivasiva';
 
   return (
-    <div className="flex flex-col gap-4 font-mono text-sm text-muted-foreground leading-relaxed selection:bg-primary/10">
+    <div
+      className="flex flex-col gap-4 font-mono text-sm leading-relaxed
+        text-muted-foreground selection:bg-primary/10"
+    >
       <p>
         Copyright © {year} {holder}
       </p>
@@ -36,7 +39,7 @@ const MITLicenseSection = () => {
         The above copyright notice and this permission notice shall be included
         in all copies or substantial portions of the Software.
       </p>
-      <p className="uppercase font-semibold pt-2 text-foreground/80">
+      <p className="pt-2 font-semibold text-foreground/80 uppercase">
         The software is provided &quot;as is&quot;, without warranty of any
         kind, express or implied, including but not limited to the warranties of
         merchantability, fitness for a particular purpose and noninfringement.
@@ -82,7 +85,10 @@ function DependencySection({
 
 export default function LicensePage() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 py-8 sm:px-6 lg:px-8">
+    <main
+      className="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 py-8
+        sm:px-6 lg:px-8"
+    >
       <PageHeader
         title="License & Legal"
         description="Open source permissions and third-party software credits."
@@ -123,7 +129,8 @@ export default function LicensePage() {
                 href="https://sivothayan.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-foreground underline underline-offset-4"
+                className="inline-flex items-center gap-1 font-medium
+                  text-foreground underline underline-offset-4"
               >
                 Sivothayan Sivasiva{' '}
                 <ExternalLink className="size-3" aria-hidden="true" />

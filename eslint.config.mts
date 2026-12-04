@@ -36,6 +36,7 @@ const config = [
   },
   prettier,
   globalIgnores([
+    '.agents/**',
     '.next/**',
     'out/**',
     'build/**',

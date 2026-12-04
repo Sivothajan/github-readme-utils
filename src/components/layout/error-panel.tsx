@@ -40,7 +40,9 @@ export function ErrorPanel({
         </CardHeader>
         {error.message && (
           <CardContent>
-            <pre className="max-h-32 overflow-auto rounded-md bg-muted p-3 text-xs">
+            <pre
+              className="max-h-32 overflow-auto rounded-md bg-muted p-3 text-xs"
+            >
               {error.message}
             </pre>
           </CardContent>

@@ -39,7 +39,10 @@ export default function StreakPreview() {
   const imageUrl = `${baseUrl}/streak${queryString ? `?${queryString}` : ''}`;
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 pt-5 sm:px-6 lg:px-8">
+    <main
+      className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 pt-5
+        sm:px-6 lg:px-8"
+    >
       <PageHeader
         active="/streak-preview"
         title="Streak card builder"
@@ -66,7 +69,10 @@ export default function StreakPreview() {
           </div>
         }
       />
-      <div className="grid min-w-0 flex-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-6">
+      <div
+        className="grid min-w-0 flex-1 items-start gap-5
+          lg:grid-cols-[minmax(0,1fr)_minmax(0,1.06fr)] lg:gap-6"
+      >
         <StreakSettings options={options} setOptions={setOptions} />
         <div className="flex min-w-0 flex-col gap-4 lg:sticky lg:top-5">
           <PreviewCard

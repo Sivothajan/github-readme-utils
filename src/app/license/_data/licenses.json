@@ -48,6 +48,9 @@
         "png-to-ico",
         "postcss",
         "prettier",
+        "prettier-plugin-classnames",
+        "prettier-plugin-merge",
+        "prettier-plugin-tailwindcss",
         "tailwindcss"
       ]
     }

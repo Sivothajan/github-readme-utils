@@ -90,7 +90,9 @@ export default function ColorPicker({
           onChange={handleColorChange}
           className="w-full!"
         />
-        <FieldGroup className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-2">
+        <FieldGroup
+          className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-2"
+        >
           <Field>
             <FieldLabel htmlFor={id}>HEX</FieldLabel>
             <Input

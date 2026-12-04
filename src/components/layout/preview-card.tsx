@@ -34,7 +34,10 @@ export function PreviewCard({
       <CardContent>
         <div
           id="previewImageSection"
-          className="preview-surface flex min-h-40 min-w-0 items-center justify-center overflow-hidden rounded-lg border p-3 sm:min-h-48 sm:p-5 [&_img]:h-auto [&_img]:max-w-full [&_svg]:h-auto [&_svg]:max-w-full"
+          className="flex min-h-40 min-w-0 items-center justify-center
+            overflow-hidden rounded-lg border preview-surface p-3 sm:min-h-48
+            sm:p-5 [&_img]:h-auto [&_img]:max-w-full [&_svg]:h-auto
+            [&_svg]:max-w-full"
         >
           {children}
         </div>

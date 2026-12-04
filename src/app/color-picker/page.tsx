@@ -17,7 +17,10 @@ import { CopyButton } from '@/components/ui/copy-button';
 export default function ColourPickerPage() {
   const [colour, setColour] = useState('#CADBA2');
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 pt-5 sm:px-6 lg:px-8">
+    <main
+      className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 pt-5
+        sm:px-6 lg:px-8"
+    >
       <PageHeader
         title="Colour picker"
         description="Try a colour and copy its HEX value."
@@ -37,10 +40,15 @@ export default function ColourPickerPage() {
           </CardAction>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
-          <div className="preview-surface h-44 overflow-hidden rounded-lg border">
+          <div
+            className="h-44 overflow-hidden rounded-lg border preview-surface"
+          >
             <div className="size-full" style={{ backgroundColor: colour }} />
           </div>
-          <div className="flex items-center justify-between gap-3 rounded-lg border bg-muted px-3 py-2">
+          <div
+            className="flex items-center justify-between gap-3 rounded-lg border
+              bg-muted px-3 py-2"
+          >
             <code className="text-sm">{colour}</code>
             <CopyButton content={colour} label="HEX value" />
           </div>

@@ -457,7 +457,8 @@ export function StreakSettings({
                 Custom colours
                 <ChevronDown
                   data-icon="inline-end"
-                  className="transition-transform group-aria-expanded:rotate-180"
+                  className="transition-transform
+                    group-aria-expanded:rotate-180"
                 />
               </CollapsibleTrigger>
               <CollapsibleContent className="pt-3">

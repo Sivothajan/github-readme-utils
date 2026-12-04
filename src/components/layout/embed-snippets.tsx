@@ -44,9 +44,13 @@ export function EmbedSnippets({
           </TabsList>
           {snippets.map(([label, content]) => (
             <TabsContent key={label} value={label} className="min-w-0">
-              <div className="flex min-w-0 flex-col gap-2.5 rounded-lg border bg-muted p-2.5 sm:flex-row sm:items-start">
+              <div
+                className="flex min-w-0 flex-col gap-2.5 rounded-lg border
+                  bg-muted p-2.5 sm:flex-row sm:items-start"
+              >
                 <pre
-                  className="min-w-0 flex-1 overflow-x-auto px-1 py-1.5 text-xs text-foreground"
+                  className="min-w-0 flex-1 overflow-x-auto px-1 py-1.5 text-xs
+                    text-foreground"
                   tabIndex={0}
                   aria-label={`${label} code`}
                 >

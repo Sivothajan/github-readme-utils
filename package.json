@@ -54,6 +54,7 @@
   },
   "prettier": {
     "printWidth": 80,
+    "classnamesPrintWidth": 80,
     "tabWidth": 2,
     "useTabs": false,
     "semi": true,
@@ -61,7 +62,13 @@
     "trailingComma": "es5",
     "bracketSpacing": true,
     "arrowParens": "always",
-    "endOfLine": "auto"
+    "endOfLine": "auto",
+    "tailwindStylesheet": "./src/app/globals.css",
+    "plugins": [
+      "prettier-plugin-tailwindcss",
+      "prettier-plugin-classnames",
+      "prettier-plugin-merge"
+    ]
   },
   "lint-staged": {
     "*.{ts,mts,tsx}": [
@@ -92,6 +99,9 @@
     "portless": "^0.19.0",
     "postcss": "^8.5.34",
     "prettier": "^3.10.2",
+    "prettier-plugin-classnames": "^0.10.5",
+    "prettier-plugin-merge": "^0.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   },
