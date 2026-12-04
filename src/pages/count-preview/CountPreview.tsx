@@ -7,12 +7,11 @@ import { PageFooter } from '@/components/layout/PageFooter';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { CopyButton } from '@/components/ui/shadcn-io/copy-button';
 import appConfig from '@/config/app.config';
-import svg from '@/lib/common/counter/counter-batch.svg';
+import { renderCounterBadge } from '@/lib/common/counter/counter-badge';
 
 export default function CountPreview() {
   const [count, setCount] = useState(1520);
   const [identifier, setIdentifier] = useState('');
-  const [svgContent, setSvgContent] = useState('');
   const [isDarkMode, setIsDarkMode] = useState(false);
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -20,12 +19,6 @@ export default function CountPreview() {
       setIsDarkMode(document.documentElement.classList.contains('dark'));
     }
   }, []);
-
-  useEffect(() => {
-    const updated = svg.replace(/\$\{count\}/g, String(count));
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSvgContent(updated);
-  }, [count]);
 
   const generatedUrls = useMemo(() => {
     const baseUrl = appConfig.NEXT_PUBLIC_BASE_URL.replace(/\/$/, '');
@@ -133,7 +126,9 @@ export default function CountPreview() {
               </h2>
               <div className="bg-slate-50/50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-8 sm:p-12 rounded-2xl flex items-center justify-center min-h-45 shadow-inner">
                 <div
-                  dangerouslySetInnerHTML={{ __html: svgContent }}
+                  dangerouslySetInnerHTML={{
+                    __html: renderCounterBadge(count),
+                  }}
                   className="transform transition-all duration-300 hover:scale-105"
                 />
               </div>

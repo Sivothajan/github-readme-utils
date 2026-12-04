@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server';
 
 import config from '@/config/env.config';
 import { getCounter, incrementCounter } from '@/lib/api/redis/counter';
-import svg from '@/lib/common/counter/counter-batch.svg';
+import { renderCounterBadge } from '@/lib/common/counter/counter-badge';
 
 export async function GET(
   req: NextRequest,
@@ -12,7 +12,7 @@ export async function GET(
   const { site } = await params;
 
   if (!config.KV_REST_API_URL || !config.KV_REST_API_TOKEN) {
-    return new Response(svg.replace(/\$\{count\}/g, 'Error'), {
+    return new Response(renderCounterBadge('Error'), {
       headers: { 'Content-Type': 'image/svg+xml' },
     });
   }
@@ -58,7 +58,7 @@ export async function GET(
     console.error('Redis error:', err);
   }
 
-  const output = svg.replace(/\$\{count\}/g, String(count));
+  const output = renderCounterBadge(count);
 
   return new Response(output, {
     headers: {

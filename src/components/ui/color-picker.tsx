@@ -1,146 +1,127 @@
-import { debounce } from 'lodash';
+'use client';
+
 import { Pipette } from 'lucide-react';
-import { ChangeEvent, FC, ReactNode, useCallback, useMemo } from 'react';
-import { RgbaColor, RgbaColorPicker } from 'react-colorful';
+import { useEffect, useRef, useState } from 'react';
+import { type RgbaColor, RgbaColorPicker } from 'react-colorful';
 
 import { Input } from '@/components/ui/input';
 import {
   Popover,
   PopoverContent,
+  PopoverTitle,
   PopoverTrigger,
 } from '@/components/ui/popover';
 
-const DEFAULT_CHILDREN = (
-  <div className="bg-linear-to-br from-pink-300/20 via-violet-300/20 to-indigo-300/20 flex items-center justify-center rounded-full h-fit w-fit aspect-square p-[0.2rem] md:p-[0.2vw]">
-    <div className="bg-linear-to-br from-pink-300 via-violet-300 to-indigo-300 h-8 md:h-[2vw] aspect-square rounded-full flex items-center justify-center">
-      <Pipette className="text-white w-4 md:w-[1vw] aspect-square" />
-    </div>
-  </div>
-);
+const DEFAULT_COLOR: RgbaColor = { r: 255, g: 255, b: 255, a: 1 };
 
-type TColorPicker = {
+type ColorPickerProps = {
   id: string;
+  label: string;
   value: string;
   onChange: (value: string) => void;
-  handleAdd?: (value: string) => void;
-  children?: ReactNode;
   disabled?: boolean;
 };
 
-const ColorPicker: FC<TColorPicker> = ({
+function rgbaToHex({ r, g, b, a }: RgbaColor) {
+  const toHex = (channel: number) => channel.toString(16).padStart(2, '0');
+  const alpha = Math.round(a * 255);
+
+  return `#${toHex(r)}${toHex(g)}${toHex(b)}${alpha === 255 ? '' : toHex(alpha)}`;
+}
+
+function hexToRgba(value: string): RgbaColor | undefined {
+  let hex = value.replace(/^#/, '');
+  if (/^[\da-f]{3}$/i.test(hex)) {
+    hex = [...hex].map((digit) => digit.repeat(2)).join('');
+  }
+  if (!/^[\da-f]{6}(?:[\da-f]{2})?$/i.test(hex)) return;
+
+  return {
+    r: parseInt(hex.slice(0, 2), 16),
+    g: parseInt(hex.slice(2, 4), 16),
+    b: parseInt(hex.slice(4, 6), 16),
+    a: hex.length === 8 ? parseInt(hex.slice(6), 16) / 255 : 1,
+  };
+}
+
+export default function ColorPicker({
   id,
+  label,
   value,
   onChange,
-  children = DEFAULT_CHILDREN,
-  disabled = false,
-}) => {
-  const color = useMemo(() => {
-    const rgba = hexToRgba(value);
-    return { hex: value, alpha: rgba ? rgba.a : 1 };
-  }, [value]);
+  disabled,
+}: ColorPickerProps) {
+  const color = hexToRgba(value) ?? DEFAULT_COLOR;
+  const [alphaDraft, setAlphaDraft] = useState<string>();
+  const timeout = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
-  const debouncedOnChange = useMemo(
-    () => debounce((newValue: string) => onChange(newValue), 50),
-    [onChange]
-  );
+  useEffect(() => () => clearTimeout(timeout.current), []);
 
-  const handleChangeAlpha = (e: ChangeEvent<HTMLInputElement>) => {
-    const newAlpha = parseFloat(e.target.value);
-    const rgba = hexToRgba(color.hex);
-    if (rgba) {
-      const newHex = rgbaToHex(rgba.r, rgba.g, rgba.b, newAlpha);
-      onChange(newHex);
-    }
-  };
-
-  const handleChangeColor = (e: ChangeEvent<HTMLInputElement>) => {
-    const newColor: string = e.target.value;
-    onChange(newColor);
-  };
-
-  function rgbaToHex(r: number, g: number, b: number, a: number = 1) {
-    const toHex = (n: number) => {
-      const hex = n.toString(16);
-      return hex.length === 1 ? '0' + hex : hex;
-    };
-
-    const alpha = isNaN(a) ? 255 : Math.round(a * 255);
-
-    return `#${toHex(r)}${toHex(g)}${toHex(b)}${
-      alpha === 255 ? '' : toHex(alpha)
-    }`;
+  function handleColorChange(nextColor: RgbaColor) {
+    setAlphaDraft(undefined);
+    clearTimeout(timeout.current);
+    timeout.current = setTimeout(() => onChange(rgbaToHex(nextColor)), 50);
   }
 
-  function hexToRgba(hex: string) {
-    if (!hex) return null;
-    hex = hex.replace(/^#/, '');
-
-    if (hex.length === 3) {
-      hex = hex
-        .split('')
-        .map((char) => char + char)
-        .join('');
+  function handleAlphaChange(value: string) {
+    clearTimeout(timeout.current);
+    setAlphaDraft(value);
+    const alpha = Number(value);
+    if (value.trim() && alpha >= 0 && alpha <= 1) {
+      onChange(rgbaToHex({ ...color, a: alpha }));
     }
-
-    if (hex.length !== 6 && hex.length !== 8) return null;
-
-    const r = parseInt(hex.substring(0, 2), 16);
-    const g = parseInt(hex.substring(2, 4), 16);
-    const b = parseInt(hex.substring(4, 6), 16);
-    const a = hex.length === 8 ? parseInt(hex.substring(6, 8), 16) / 255 : 1;
-
-    return { r, g, b, a };
   }
-
-  const handleColorChange = useCallback(
-    (newColor: { r: number; g: number; b: number; a: number }) => {
-      const { r, g, b, a } = newColor;
-      const newHex = rgbaToHex(r, g, b, a);
-      debouncedOnChange(newHex);
-    },
-    [debouncedOnChange]
-  );
 
   return (
     <Popover>
-      <PopoverTrigger disabled={disabled}>{children}</PopoverTrigger>
-      <PopoverContent align="center" side="top" className="w-[18rem] h-75">
-        <div className="size-full flex flex-col items-center justify-between">
-          <h1 className="font-medium text-xl">Colour Picker</h1>
-          <RgbaColorPicker
+      <PopoverTrigger
+        aria-label={`Open ${label} colour picker`}
+        className="group flex aspect-square items-center justify-center rounded-full bg-linear-to-br from-pink-300/20 via-violet-300/20 to-indigo-300/20 p-[0.2rem] md:p-[0.2vw]"
+        disabled={disabled}
+      >
+        <span className="flex aspect-square h-8 items-center justify-center rounded-full bg-linear-to-br from-pink-300 via-violet-300 to-indigo-300 group-focus-visible:ring-2 group-focus-visible:ring-ring md:h-[2vw]">
+          <Pipette className="aspect-square w-4 text-white md:w-[1vw]" />
+        </span>
+      </PopoverTrigger>
+      <PopoverContent
+        align="center"
+        side="top"
+        className="flex h-75 flex-col items-center justify-between"
+      >
+        <PopoverTitle className="text-xl font-medium">
+          Colour Picker
+        </PopoverTitle>
+        <RgbaColorPicker
+          color={color}
+          onChange={handleColorChange}
+          className="aspect-square w-full!"
+        />
+        <div className="mt-2 flex h-10 w-full items-center justify-center md:mt-[0.5vw] md:h-[2.5vw]">
+          <label htmlFor={id} className="mr-2 md:mr-[0.5vw]">
+            HEX
+          </label>
+          <Input
             id={id}
-            color={hexToRgba(color.hex) as RgbaColor}
-            onChange={handleColorChange}
-            className="w-full! aspect-square"
+            className="w-full rounded-r-none tracking-widest"
+            value={value}
+            onValueChange={(nextValue) => {
+              clearTimeout(timeout.current);
+              onChange(nextValue);
+            }}
+            disabled={disabled}
           />
-          <div className="w-full flex flex-col items-center gap-6 md:gap-[3vw] mt-2 md:mt-[0.5vw]">
-            <div className="w-full h-10 md:h-[2.5vw] flex items-center justify-center">
-              <label className="mr-2 md:mr-[0.5vw]">HEX</label>
-              <Input
-                id={id}
-                className="w-full rounded-r-none! tracking-widest !focus:ring-0 !focus:outline-none"
-                value={color.hex}
-                onChange={handleChangeColor}
-                disabled={disabled}
-              />
-
-              <Input
-                id={id}
-                type="text"
-                min="0"
-                max="1"
-                step="0.01"
-                value={color.alpha.toFixed(2)}
-                onChange={handleChangeAlpha}
-                className="w-20 md:w-[5vw] pl-1 pr-0 rounded-l-none! tracking-widest !focus:ring-0 !focus:outline-none"
-                disabled={disabled}
-              />
-            </div>
-          </div>
+          <Input
+            aria-label="Opacity"
+            type="text"
+            inputMode="decimal"
+            value={alphaDraft ?? color.a.toFixed(2)}
+            onValueChange={handleAlphaChange}
+            onBlur={() => setAlphaDraft(undefined)}
+            className="w-20 rounded-l-none pr-0 pl-1 tracking-widest md:w-[5vw]"
+            disabled={disabled}
+          />
         </div>
       </PopoverContent>
     </Popover>
   );
-};
-
-export default ColorPicker;
+}

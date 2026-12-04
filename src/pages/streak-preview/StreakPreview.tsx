@@ -2,9 +2,9 @@
 
 import { useEffect, useMemo, useState } from 'react';
 
-import HEXColorPicker from '@/components/HEXColorPicker';
 import { PageFooter } from '@/components/layout/PageFooter';
 import { PageHeader } from '@/components/layout/PageHeader';
+import ColorPicker from '@/components/ui/color-picker';
 import { CopyButton } from '@/components/ui/shadcn-io/copy-button';
 import appConfig from '@/config/app.config';
 import { generateOutput } from '@/lib/client/card/card';
@@ -602,14 +602,15 @@ export default function StreakPreview() {
 
                         {/* Color Picker Component */}
                         <div className="relative overflow-hidden rounded-full shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 shrink-0">
-                          <HEXColorPicker
+                          <ColorPicker
+                            label={label}
                             id={String(key)}
                             value={(options[key] as string) ?? '#ffffff'}
                             onChange={(e: string) =>
-                              setOptions({
-                                ...options,
+                              setOptions((current) => ({
+                                ...current,
                                 [key]: e.replace('#', '') as HexValue,
-                              })
+                              }))
                             }
                             disabled={optionsTypeBoolean}
                           />

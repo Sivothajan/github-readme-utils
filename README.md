@@ -38,9 +38,9 @@ Visit the live application to try the interactive builders:
 
 ### Prerequisites
 
-- Node.js 18+
-- bun, npm, yarn, or pnpm
-- Redis instance (for visitor counter functionality)
+- Node.js 24 or later
+- Bun 1.4.5 or later (see `.bun-version`)
+- A GitHub token for live streak cards and a Redis instance for live visitor counters
 
 ### Installation
 
@@ -54,17 +54,7 @@ Visit the live application to try the interactive builders:
 2. **Install dependencies:**
 
    ```bash
-    # using bun
-   bun install
-
-    # or using npm
-    npm install
-
-    # or using yarn
-    yarn install
-
-    # or using pnpm
-    pnpm install
+   bun install --frozen-lockfile
    ```
 
 3. **Configure Environment:**
@@ -74,6 +64,9 @@ Visit the live application to try the interactive builders:
    # Required for generating absolute URLs
    NEXT_PUBLIC_BASE_URL=http://localhost:3000/
 
+   # Required by the app for GitHub contribution requests
+   GITHUB_TOKEN=your_github_token
+
    # Required for visitor counter
    KV_REST_API_URL=your_redis_url
    KV_REST_API_TOKEN=your_redis_token
@@ -82,17 +75,7 @@ Visit the live application to try the interactive builders:
 4. **Run the development server:**
 
    ```bash
-   # using bun
    bun run dev
-
-    # or using npm
-    npm run dev
-
-    # or using yarn
-    yarn dev
-
-    # or using pnpm
-    pnpm dev
    ```
 
    Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -191,7 +174,20 @@ github-readme-utils/
 - **Framework**: [Next.js 16](https://nextjs.org/) (App Router)
 - **Language**: [TypeScript](https://www.typescriptlang.org/)
 - **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **UI primitives**: [Base UI](https://base-ui.com/) and [shadcn/ui](https://ui.shadcn.com/)
 - **Database**: Redis KV DB
+
+### Checks
+
+```bash
+bun run lint
+bun run typecheck
+bun run format:check
+bun run knip
+bun run build
+```
+
+Use `bun run dev:portless` for a named local URL.
 
 ## 🚀 Deployment
 

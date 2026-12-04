@@ -14,13 +14,7 @@ declare interface StreakPreviewOptions {
   short_numbers?: boolean;
 
   date_format?:
-    | 'M j[, Y]'
-    | 'j M[ Y]'
-    | '[Y ]M j'
-    | 'j/n[/Y]'
-    | 'n/j[/Y]'
-    | '[Y.]n.j'
-    | '';
+    'M j[, Y]' | 'j M[ Y]' | '[Y ]M j' | 'j/n[/Y]' | 'n/j[/Y]' | '[Y.]n.j' | '';
 
   streak_mode?: 'daily' | 'weekly';
 

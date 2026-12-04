@@ -1,6 +1,6 @@
 'use client';
 
-import './globals.css'; // Ensure styles are loaded
+import '@/app/globals.css';
 
 import { useEffect } from 'react';
 

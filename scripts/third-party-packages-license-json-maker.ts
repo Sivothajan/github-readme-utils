@@ -1,6 +1,8 @@
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { format, resolveConfig } from 'prettier';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -81,7 +83,12 @@ const result = {
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 
-fs.writeFileSync(outputPath, JSON.stringify(result, null, 2), 'utf8');
+const options = await resolveConfig(outputPath);
+const json = await format(JSON.stringify(result), {
+  ...options,
+  filepath: outputPath,
+});
+fs.writeFileSync(outputPath, json, 'utf8');
 
 // eslint-disable-next-line no-console
 console.log(`Generated: ${outputPath}`);

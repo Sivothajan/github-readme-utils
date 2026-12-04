@@ -2,7 +2,7 @@ export {};
 
 declare type GeneratedResponse = {
   contentType: string;
-  body: string | import('buffer').Buffer;
+  body: string | import('node:buffer').Buffer;
   status?: number;
 };
 

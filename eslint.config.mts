@@ -6,8 +6,8 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import unusedImports from 'eslint-plugin-unused-imports';
 
 const config = [
-  ...nextTs,
   ...nextVitals,
+  ...nextTs,
   {
     plugins: {
       'simple-import-sort': simpleImportSort,

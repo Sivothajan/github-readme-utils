@@ -1,1 +1,0 @@
-ignores: ["@tailwindcss/postcss", "tw-animate-css", "tailwindcss", "raw-loader"]

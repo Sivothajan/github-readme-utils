@@ -1,6 +1,6 @@
-import { writeFileSync } from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { getAvailableLocales } from '@/lib/common/locale/translations';
 
