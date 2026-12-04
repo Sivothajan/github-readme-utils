@@ -6,9 +6,9 @@ import {
   Scale,
 } from 'lucide-react';
 
+import licenses from '@/app/license/_data/licenses.json';
 import { PageFooter } from '@/components/layout/PageFooter';
 import { PageHeader } from '@/components/layout/PageHeader';
-import licenses from '@/data/licenses.json';
 
 const MITLicenseSection = () => {
   const year = new Date().getFullYear();

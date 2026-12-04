@@ -16,14 +16,17 @@ by **Sivothayan Sivasiva — [https://sivothayan.com](https://sivothayan.com)**.
 ### MIT Licensed Components (Production)
 
 - `@base-ui/react@1.9.0`
-- `canvg@4.0.3`
+- `@octokit/graphql@9.0.6`
+- `@t3-oss/env-nextjs@0.13.11`
 - `clsx@2.1.1`
 - `motion@14.14.0`
 - `next@16.5.0`
 - `react@19.3.1`
 - `react-colorful@5.9.0`
 - `react-dom@19.3.1`
+- `server-only@0.0.1`
 - `tailwind-merge@3.7.3`
+- `zod@4.6.7`
 
 ### Apache-2.0 Licensed Components (Production)
 
@@ -33,6 +36,10 @@ by **Sivothayan Sivasiva — [https://sivothayan.com](https://sivothayan.com)**.
 ### ISC Licensed Components (Production)
 
 - `lucide-react@1.87.0`
+
+### MPL-2.0 Licensed Components (Production)
+
+- `satori@0.64.3`
 
 ### CC0-1.0 Licensed Components (Production)
 

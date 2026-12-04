@@ -34,7 +34,8 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "canvg": "^4.0.3",
+    "@octokit/graphql": "^9.0.6",
+    "@t3-oss/env-nextjs": "^0.13.11",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.87.0",
@@ -43,9 +44,12 @@
     "react": "19.3.1",
     "react-colorful": "^5.9.0",
     "react-dom": "19.3.1",
+    "satori": "^0.64.3",
+    "server-only": "^0.0.1",
     "sharp": "^0.35.6",
     "simple-icons": "^16.39.0",
-    "tailwind-merge": "^3.7.3"
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
   },
   "prettier": {
     "printWidth": 80,

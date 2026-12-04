@@ -2,7 +2,7 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { getAvailableLocales } from '@/lib/common/locale/translations';
+import { getAvailableLocales } from '@/features/streak/card/locale/translations';
 
 // ANSI codes
 const RESET = '\x1b[0m';
@@ -73,7 +73,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const outputPath = path.resolve(
   __dirname,
-  '../src/lib/common/locale/locale-display-names.json'
+  '../src/features/streak/card/locale/locale-display-names.json'
 );
 
 writeFileSync(outputPath, JSON.stringify(localeObject, null, 2), 'utf8');

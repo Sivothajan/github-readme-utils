@@ -1,71 +1,24 @@
-import { NextRequest } from 'next/server';
+import type { NextRequest } from 'next/server';
 
-import config from '@/config/env.config';
-import { getCounter, incrementCounter } from '@/lib/api/redis/counter';
-import { renderCounterBadge } from '@/lib/common/counter/counter-badge';
+import { renderCounterBadge } from '@/features/visitor-counter/counter-badge';
+import { getVisitorCount } from '@/features/visitor-counter/server/get-visitor-count';
 
 export async function GET(
-  req: NextRequest,
+  request: NextRequest,
   { params }: { params: Promise<{ site?: string[] }> }
 ) {
-  // Await the params promise
   const { site } = await params;
-
-  if (!config.KV_REST_API_URL || !config.KV_REST_API_TOKEN) {
-    return new Response(renderCounterBadge('Error'), {
-      headers: { 'Content-Type': 'image/svg+xml' },
-    });
-  }
-
-  // If site is undefined or empty array, we are at /count (or /api/count)
-  const pathSegments = site || [];
-  const isRoot = pathSegments.length === 0;
-
-  // Check User Agent
-  const userAgent = req.headers.get('user-agent') || '';
-  const isFromGitHub = userAgent.toLowerCase().includes('camo');
-
-  // Determine Redis Key (ID)
-  const url = new URL(req.url);
-  let dbKey = '';
-
-  if (isRoot) {
-    // If at root, look for ?id= parameter, default to 'views'
-    dbKey = url.searchParams.get('id') || 'views';
-  } else {
-    // If at /count/username/repo, use "username/repo" as the key
-    dbKey = pathSegments.join('/');
-  }
-
-  let count = '0';
-
-  try {
-    if (isRoot) {
-      // --- LOGIC FOR ROOT ---
-      // GitHub -> Increment
-      // Browser/Others -> Read Only
-      if (isFromGitHub) {
-        count = await incrementCounter(dbKey);
-      } else {
-        count = await getCounter(dbKey);
-      }
-    } else {
-      // --- LOGIC FOR SUB-PATHS ---
-      // /count/something always increments
-      count = await incrementCounter(dbKey);
-    }
-  } catch (err) {
-    console.error('Redis error:', err);
-  }
-
-  const output = renderCounterBadge(count);
-
-  return new Response(output, {
-    headers: {
-      'Content-Type': 'image/svg+xml',
-      'Cache-Control': 'no-cache, no-store, must-revalidate',
-      Pragma: 'no-cache',
-      Expires: '0',
-    },
+  const count = await getVisitorCount({
+    site,
+    id: request.nextUrl.searchParams.get('id'),
+    userAgent: request.headers.get('user-agent'),
   });
+  const headers = new Headers({ 'Content-Type': 'image/svg+xml' });
+  if (count !== null) {
+    headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+    headers.set('Pragma', 'no-cache');
+    headers.set('Expires', '0');
+  }
+
+  return new Response(await renderCounterBadge(count ?? 'Error'), { headers });
 }

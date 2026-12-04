@@ -67,10 +67,13 @@ Visit the live application to try the interactive builders:
    # Required by the app for GitHub contribution requests
    GITHUB_TOKEN=your_github_token
 
-   # Required for visitor counter
-   KV_REST_API_URL=your_redis_url
+   # Optional Redis REST credentials for live visitor counts
+   KV_REST_API_URL=https://your-redis-endpoint.example
    KV_REST_API_TOKEN=your_redis_token
    ```
+
+   T3 Env validates the public and server settings with Zod. Both URLs use HTTP or HTTPS.
+   The app serves an error badge when either Redis setting is missing.
 
 4. **Run the development server:**
 
@@ -158,16 +161,29 @@ Returns an SVG displaying the visitor count.
 ### Project Structure
 
 ```text
-github-readme-utils/
-├── src/
-│   ├── app/                    # Next.js App Router (API & Pages)
-│   │   ├── streak/            # Streak endpoint
-│   │   ├── count/             # Counter endpoint
-│   ├── components/            # ShadCN UI Components
-│   ├── lib/                   # Core Logic and Utilities
-├── scripts/                   # Asset Generation Scripts
-└── public/                    # Static Assets
+src/
+├── app/                       # Routes, metadata, and route-owned assets
+├── components/                # Shared UI, layouts, and icons
+├── config/                    # Public and server environment settings
+├── features/
+│   ├── streak/
+│   │   ├── preview/           # Settings, fixture data, and browser previews
+│   │   ├── card/              # Shared options, layout, and SVG rendering
+│   │   └── server/            # Octokit, access rules, and Sharp
+│   └── visitor-counter/       # Preview and badge with server-only Redis access
+└── lib/                       # Cross-feature utilities
+scripts/                       # Asset and license generation
 ```
+
+Add URLs under `src/app` and put feature-specific code under `src/features/<feature>`.
+Group feature files by responsibility and put provider access and credentials in
+`server`. Keep shared card rendering and options usable from both runtimes.
+Import application modules through `@/` and Node built-ins through `node:`.
+
+The streak endpoint uses Octokit GraphQL for GitHub contributions. The endpoint
+and the browser preview share the same card layout and Satori SVG renderer.
+Localized labels stay as SVG text so the host can use its available fonts. PNG
+output uses Sharp on the server and Canvas in the browser.
 
 ### Key Technologies
 

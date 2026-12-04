@@ -1,6 +1,4 @@
-'use client';
-
-import CountPreview from '@/pages/count-preview/CountPreview';
+import CountPreview from '@/features/visitor-counter/CountPreview';
 
 export default function Page() {
   return <CountPreview />;

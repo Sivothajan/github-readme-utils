@@ -74,7 +74,10 @@ function groupByLicense(
     .sort((a, b) => a.license.localeCompare(b.license));
 }
 
-const outputPath = path.join(__dirname, '..', 'src', 'data', 'licenses.json');
+const outputPath = path.join(
+  __dirname,
+  '../src/app/license/_data/licenses.json'
+);
 
 const result = {
   productionDeps: groupByLicense(packageJson.dependencies || {}),

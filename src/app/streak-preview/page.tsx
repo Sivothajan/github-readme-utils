@@ -1,6 +1,4 @@
-'use client';
-
-import StreakPreview from '@/pages/streak-preview/StreakPreview';
+import StreakPreview from '@/features/streak/preview/StreakPreview';
 
 export default function Page() {
   return <StreakPreview />;

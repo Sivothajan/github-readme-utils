@@ -1,21 +1,17 @@
-import { NextRequest, NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
 
-import { renderGitHubStatsCard } from '@/lib/api/card/card';
+import { getStreakCard } from '@/features/streak/server/get-streak-card';
 
-export async function GET(req: NextRequest) {
-  const { searchParams } = new URL(req.url);
-
-  const data = await renderGitHubStatsCard(searchParams);
+export async function GET(request: NextRequest) {
+  const card = await getStreakCard(request.nextUrl.searchParams);
   const body =
-    typeof data.body === 'string' ? data.body : new Uint8Array(data.body); // Buffer → Uint8Array
+    typeof card.body === 'string' ? card.body : new Uint8Array(card.body);
 
-  const response = new NextResponse(body, {
-    status: data.status,
+  return new Response(body, {
+    status: card.status,
     headers: {
-      'Content-Type': data.contentType,
+      'Content-Type': card.contentType,
       'Cache-Control': 'public, max-age=600',
     },
   });
-
-  return response;
 }
