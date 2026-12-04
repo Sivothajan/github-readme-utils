@@ -13,6 +13,7 @@ import {
   renderError,
   renderers,
 } from '@/features/readme-stats/server/stats-renderers';
+import { resolveStatsTheme } from '@/features/readme-stats/server/stats-themes';
 import { fetchWakaTime } from '@/features/readme-stats/server/wakatime-data';
 
 const cacheDays = {
@@ -64,14 +65,15 @@ export function statsResponseFor(card: StatsCardType) {
     const username = text('username');
     const gist = text('id');
     const repo = text('repo');
+    const palette = resolveStatsTheme(text('theme'));
     const shared = {
-      theme: text('theme'),
+      theme: palette.theme,
       locale,
-      title_color: text('title_color'),
-      text_color: text('text_color'),
-      icon_color: text('icon_color'),
-      bg_color: text('bg_color'),
-      border_color: text('border_color'),
+      title_color: text('title_color') ?? palette.title_color,
+      text_color: text('text_color') ?? palette.text_color,
+      icon_color: text('icon_color') ?? palette.icon_color,
+      bg_color: text('bg_color') ?? palette.bg_color,
+      border_color: text('border_color') ?? palette.border_color,
       hide_border: bool('hide_border'),
       border_radius: number('border_radius'),
     };
@@ -150,7 +152,7 @@ export function statsResponseFor(card: StatsCardType) {
             hide_rank: bool('hide_rank'),
             show_icons: bool('show_icons'),
             line_height: text('line_height'),
-            ring_color: text('ring_color'),
+            ring_color: text('ring_color') ?? palette.ring_color,
             text_bold: bool('text_bold'),
             number_format: text('number_format'),
             number_precision: number('number_precision'),

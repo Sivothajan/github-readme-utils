@@ -3,8 +3,6 @@ import 'server-only';
 import { createEnv } from '@t3-oss/env-nextjs';
 import { z } from 'zod';
 
-import { serverEnv } from '@/config/server-env';
-
 const commaSeparated = z.string().transform((value) =>
   value
     .split(',')
@@ -38,19 +36,3 @@ export const readmeStatsEnv = createEnv({
   },
   emptyStringAsUndefined: true,
 });
-
-const numberedTokens = z
-  .record(z.string(), z.string().trim())
-  .parse(
-    Object.fromEntries(
-      Object.entries(process.env).filter(
-        ([key, token]) => /^PAT_[1-9]\d*$/.test(key) && token?.trim()
-      )
-    )
-  );
-
-export const readmeStatsTokens = Object.fromEntries(
-  Object.entries({ PAT_1: serverEnv.GITHUB_TOKEN, ...numberedTokens }).sort(
-    ([left], [right]) => Number(left.slice(4)) - Number(right.slice(4))
-  )
-);

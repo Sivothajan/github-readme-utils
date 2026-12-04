@@ -53,12 +53,31 @@ const ranking = require('github-readme-stats/src/calculateRank.js') as {
   }) => StatsData['rank'];
 };
 
+function fitCardBackground<Args extends unknown[]>(
+  render: (...args: Args) => string
+) {
+  return (...args: Args) => {
+    const svg = render(...args);
+    const viewBox = /^\s*<svg\b[^>]*\bviewBox="0 0 [^\s"]+ ([^\s"]+)"/.exec(
+      svg
+    );
+    const height = Number(viewBox?.[1]);
+    if (!Number.isFinite(height) || height <= 1) return svg;
+
+    // The background starts at y=0.5 with a 1px stroke. Match the width inset.
+    return svg.replace(
+      /(<rect\s+data-testid="card-bg"[^>]*?\bheight=)"99%"/,
+      (_, prefix: string) => `${prefix}"${height - 1}"`
+    );
+  };
+}
+
 export const renderers = {
-  stats: upstream.renderStatsCard,
-  languages: upstream.renderTopLanguages,
-  pin: upstream.renderRepoCard,
-  gist: gist.renderGistCard,
-  wakatime: upstream.renderWakatimeCard,
+  stats: fitCardBackground(upstream.renderStatsCard),
+  languages: fitCardBackground(upstream.renderTopLanguages),
+  pin: fitCardBackground(upstream.renderRepoCard),
+  gist: fitCardBackground(gist.renderGistCard),
+  wakatime: fitCardBackground(upstream.renderWakatimeCard),
 };
 
 export const { renderError } = upstream;

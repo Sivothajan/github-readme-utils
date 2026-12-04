@@ -101,10 +101,10 @@ function SelectContent({
           data-align-trigger={alignItemWithTrigger}
           className={cn(
             `relative isolate z-50 max-h-(--available-height) w-(--anchor-width)
-            min-w-36 origin-(--transform-origin) overflow-x-hidden
-            overflow-y-auto rounded-lg bg-popover text-popover-foreground
-            shadow-md ring-1 ring-foreground/10 duration-100
-            data-closed:animate-out data-closed:fade-out-0
+            min-w-36 origin-(--transform-origin) [scrollbar-gutter:stable]
+            overflow-x-hidden overflow-y-auto rounded-lg bg-popover
+            text-popover-foreground shadow-md ring-1 ring-foreground/10
+            duration-100 data-closed:animate-out data-closed:fade-out-0
             data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0
             data-open:zoom-in-95 data-[align-trigger=true]:animate-none
             data-[side=bottom]:slide-in-from-top-2

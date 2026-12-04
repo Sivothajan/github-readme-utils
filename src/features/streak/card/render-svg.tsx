@@ -44,6 +44,7 @@ function CardFrame({
         display: 'flex',
         width,
         height,
+        boxSizing: 'border-box',
         borderRadius: Math.max(0, radius),
         borderWidth: 1,
         borderStyle: 'solid',

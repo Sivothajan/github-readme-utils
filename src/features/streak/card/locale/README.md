@@ -1,6 +1,8 @@
 # Locales
 
 Supported locale codes are listed in [translations.json](./translations.json).
+After adding a locale, run `bun run create:localeDisplayNames:json` from the
+repository root to update the picker labels.
 
 ## Date Format
 

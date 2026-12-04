@@ -1,6 +1,5 @@
 import 'server-only';
 
-import { graphql } from '@octokit/graphql';
 import type {
   GistData,
   RepositoryData,
@@ -8,66 +7,17 @@ import type {
   TopLangData,
 } from 'github-readme-stats/src/fetchers/types';
 
-import { readmeStatsEnv, readmeStatsTokens } from '@/config/readme-stats-env';
+import { readmeStatsEnv } from '@/config/readme-stats-env';
 import { calculateRank } from '@/features/readme-stats/server/stats-renderers';
+import {
+  fetchGitHubJson,
+  getGitHubTokenFailure,
+  queryGitHub,
+  withGitHubToken,
+} from '@/lib/github-client';
 
 type Count = { totalCount: number };
 type GitHubRate = { remaining: number; resetAt: string };
-
-class GitHubUnavailable extends Error {
-  constructor(
-    readonly status: number,
-    readonly retryable: boolean
-  ) {
-    super('GitHub is temporarily unavailable.');
-  }
-}
-
-async function githubFetch(input: RequestInfo | URL, init?: RequestInit) {
-  const response = await fetch(input, {
-    ...init,
-    redirect: 'error',
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (
-    [401, 429].includes(response.status) ||
-    (response.status === 403 &&
-      (response.headers.get('x-ratelimit-remaining') === '0' ||
-        response.headers.has('retry-after')))
-  ) {
-    throw new GitHubUnavailable(response.status, true);
-  }
-  return response;
-}
-
-function queryGitHub<T>(
-  token: string,
-  query: string,
-  variables?: Record<string, unknown>
-) {
-  return graphql<T>(query, {
-    ...variables,
-    headers: { authorization: `bearer ${token}` },
-    request: { fetch: githubFetch },
-  });
-}
-
-async function tryGitHubTokens<T>(operation: (token: string) => Promise<T>) {
-  for (const token of Object.values(readmeStatsTokens)) {
-    try {
-      return await operation(token);
-    } catch (error) {
-      if (error instanceof GitHubUnavailable && error.retryable) continue;
-      if (
-        error instanceof Error &&
-        /rate limit|bad credentials/i.test(error.message)
-      )
-        continue;
-      throw error;
-    }
-  }
-  throw new Error('GitHub is temporarily unavailable.');
-}
 
 const repositories = `
   repositories(first: 100, after: $after, privacy: PUBLIC,
@@ -108,7 +58,7 @@ export function fetchProfileStats(
     exclude: Set<string>;
   }
 ) {
-  return tryGitHubTokens(async (token): Promise<StatsData> => {
+  return withGitHubToken(async (token): Promise<StatsData> => {
     const { user } = await queryGitHub<{ user: StatsUser | null }>(
       token,
       `
@@ -147,16 +97,8 @@ export function fetchProfileStats(
     if (options.allCommits) {
       const url = new URL('https://api.github.com/search/commits');
       url.searchParams.set('q', `author:${login} is:public`);
-      const response = await githubFetch(url, {
-        headers: {
-          authorization: `bearer ${token}`,
-          accept: 'application/vnd.github+json',
-        },
-      });
-      if (!response.ok)
-        throw new Error('GitHub commit totals could not be loaded.');
-      totalCommits = ((await response.json()) as { total_count: number })
-        .total_count;
+      const result = await fetchGitHubJson<{ total_count: number }>(url, token);
+      totalCommits = result.total_count;
     }
 
     let page = user.repositories;
@@ -224,7 +166,7 @@ export function fetchTopLanguages(
     countWeight,
   }: { exclude: Set<string>; sizeWeight: number; countWeight: number }
 ) {
-  return tryGitHubTokens(async (token): Promise<TopLangData> => {
+  return withGitHubToken(async (token): Promise<TopLangData> => {
     const { user } = await queryGitHub<{
       user: {
         repositories: {
@@ -278,7 +220,7 @@ export function fetchTopLanguages(
 }
 
 export function fetchRepository(owner: string, name: string) {
-  return tryGitHubTokens(async (token): Promise<RepositoryData> => {
+  return withGitHubToken(async (token): Promise<RepositoryData> => {
     const { repository } = await queryGitHub<{
       repository: Omit<RepositoryData, 'starCount'> | null;
     }>(
@@ -300,7 +242,7 @@ export function fetchRepository(owner: string, name: string) {
 }
 
 export function fetchGist(id: string) {
-  return tryGitHubTokens(async (token): Promise<GistData> => {
+  return withGitHubToken(async (token): Promise<GistData> => {
     const { viewer } = await queryGitHub<{
       viewer: {
         gist: {
@@ -361,13 +303,9 @@ export async function getTokenHealth(token: string) {
           resetIn: `${Math.max(0, Math.ceil((Date.parse(rateLimit.resetAt) - Date.now()) / 60_000))} minutes`,
         } as const);
   } catch (error) {
-    if (error instanceof GitHubUnavailable) {
-      return {
-        status: error.status === 401 ? 'expired' : 'exhausted',
-      } as const;
-    }
-    if (error instanceof Error && /account was suspended/i.test(error.message))
-      return { status: 'suspended' } as const;
-    return { status: 'error' } as const;
+    const failure = getGitHubTokenFailure(error);
+    return failure === 'throttled'
+      ? ({ status: 'exhausted', throttled: true } as const)
+      : { status: failure ?? 'error' };
   }
 }

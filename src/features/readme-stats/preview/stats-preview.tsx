@@ -11,20 +11,20 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+} from '@/components/ui/combobox';
+import {
   Field,
   FieldDescription,
   FieldGroup,
   FieldLabel,
 } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { publicEnv } from '@/config/public-env';
@@ -32,7 +32,7 @@ import {
   isStatsCardType,
   statsCards,
   type StatsCardType,
-  statsThemes,
+  type StatsThemeOption,
 } from '@/features/readme-stats/preview/stats-card-options';
 
 function StatsImage({ src, label }: { src: string; label: string }) {
@@ -69,7 +69,11 @@ function StatsImage({ src, label }: { src: string; label: string }) {
   );
 }
 
-export default function StatsPreview() {
+export default function StatsPreview({
+  themes,
+}: {
+  themes: StatsThemeOption[];
+}) {
   const [card, setCard] = useState<StatsCardType>('stats');
   const [githubUser, setGitHubUser] = useState('');
   const [wakatimeUser, setWakaTimeUser] = useState('');
@@ -219,26 +223,31 @@ export default function StatsPreview() {
                 )}
                 <Field>
                   <FieldLabel htmlFor="stats-theme">Card theme</FieldLabel>
-                  <Select
-                    items={statsThemes}
-                    value={theme}
-                    onValueChange={(value) => {
-                      if (value) setTheme(value);
+                  <Combobox
+                    items={themes}
+                    value={themes.find(({ value }) => value === theme) ?? null}
+                    itemToStringValue={(item) => item.label}
+                    autoHighlight
+                    onValueChange={(item) => {
+                      if (item) setTheme(item.value);
                     }}
                   >
-                    <SelectTrigger id="stats-theme" className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectGroup>
-                        {statsThemes.map((item) => (
-                          <SelectItem key={item.value} value={item.value}>
+                    <ComboboxInput
+                      id="stats-theme"
+                      className="w-full"
+                      placeholder="Search themes…"
+                    />
+                    <ComboboxContent>
+                      <ComboboxEmpty>No matching themes.</ComboboxEmpty>
+                      <ComboboxList>
+                        {(item: StatsThemeOption) => (
+                          <ComboboxItem key={item.value} value={item}>
                             {item.label}
-                          </SelectItem>
-                        ))}
-                      </SelectGroup>
-                    </SelectContent>
-                  </Select>
+                          </ComboboxItem>
+                        )}
+                      </ComboboxList>
+                    </ComboboxContent>
+                  </Combobox>
                 </Field>
                 {hasLayout && (
                   <Field>

@@ -1,10 +1,8 @@
 import 'server-only';
 
-import {
-  isStatsCardType,
-  statsThemes,
-} from '@/features/readme-stats/preview/stats-card-options';
+import { isStatsCardType } from '@/features/readme-stats/preview/stats-card-options';
 import { renderers } from '@/features/readme-stats/server/stats-renderers';
+import { resolveStatsTheme } from '@/features/readme-stats/server/stats-themes';
 
 const languageData = {
   TypeScript: { name: 'TypeScript', color: '#3178c6', size: 620 },
@@ -16,11 +14,12 @@ export function renderStatsSample(params: URLSearchParams): string | undefined {
   const card = params.get('card') ?? 'stats';
   if (!isStatsCardType(card)) return;
 
-  const theme =
-    statsThemes.find(({ value }) => value === params.get('theme'))?.value ??
-    'default';
   const layout = params.get('layout') === 'compact' ? 'compact' : 'normal';
-  const options = { theme, layout, disable_animations: true } as const;
+  const options = {
+    ...resolveStatsTheme(params.get('theme')),
+    layout,
+    disable_animations: true,
+  } as const;
 
   switch (card) {
     case 'stats':

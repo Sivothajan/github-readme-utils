@@ -7,9 +7,24 @@ export const serverEnv = createEnv({
   server: {
     GITHUB_TOKEN: z
       .string()
-      .trim()
-      .min(1)
-      .refine((token) => token !== 'undefined' && token !== 'null'),
+      .transform((value) => [
+        ...new Set(
+          value
+            .split(',')
+            .map((token) => token.trim())
+            .filter(Boolean)
+        ),
+      ])
+      .pipe(
+        z
+          .array(
+            z
+              .string()
+              .regex(/^\S+$/)
+              .refine((token) => token !== 'undefined' && token !== 'null')
+          )
+          .min(1)
+      ),
     KV_REST_API_URL: z.url({ protocol: /^https?$/ }).optional(),
     KV_REST_API_TOKEN: z.string().trim().min(1).optional(),
     DISABLE_BLACKLIST: z

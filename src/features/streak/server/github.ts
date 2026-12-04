@@ -1,10 +1,14 @@
 import 'server-only';
 
-import { graphql, GraphqlResponseError } from '@octokit/graphql';
+import { GraphqlResponseError } from '@octokit/graphql';
 
-import { serverEnv } from '@/config/server-env';
 import { formatGitHubDate } from '@/features/streak/contribution-stats';
 import type { GitHubUser } from '@/features/streak/server/github-types';
+import {
+  GitHubTokenPoolError,
+  queryGitHub,
+  withGitHubToken,
+} from '@/lib/github-client';
 
 const CONTRIBUTIONS_QUERY = `
   query ContributionCalendar($user: String!, $from: DateTime!, $to: DateTime!) {
@@ -25,26 +29,23 @@ const CONTRIBUTIONS_QUERY = `
   }
 `;
 
-const client = graphql.defaults({
-  headers: {
-    authorization: `bearer ${serverEnv.GITHUB_TOKEN}`,
-    'user-agent': 'GitHub-Readme-Streak-Stats',
-  },
-});
-
-async function fetchYear(user: string, year: number) {
+async function fetchYear(user: string, year: number, preferredToken?: string) {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
-      const result = await client<{ user: GitHubUser | null }>(
-        CONTRIBUTIONS_QUERY,
-        {
-          user,
-          from: `${year}-01-01T00:00:00Z`,
-          to: `${year}-12-31T23:59:59Z`,
-        }
-      );
-      if (result.user) return result.user;
-      throw new Error('Could not find a user with that name.');
+      return await withGitHubToken(async (token) => {
+        const result = await queryGitHub<{ user: GitHubUser | null }>(
+          token,
+          CONTRIBUTIONS_QUERY,
+          {
+            user,
+            from: `${year}-01-01T00:00:00Z`,
+            to: `${year}-12-31T23:59:59Z`,
+          }
+        );
+        if (!result.user)
+          throw new Error('Could not find a user with that name.');
+        return { ...result.user, token };
+      }, preferredToken);
     } catch (error) {
       if (
         error instanceof GraphqlResponseError &&
@@ -53,14 +54,12 @@ async function fetchYear(user: string, year: number) {
         throw new Error('Could not find a user with that name.');
       }
 
-      if (error instanceof Error) {
-        if (error.message === 'Could not find a user with that name.')
-          throw error;
-        if (/rate limit/i.test(error.message)) {
-          throw new Error(
-            'We are being rate-limited! Check https://git.io/streak-ratelimit for details.'
-          );
-        }
+      if (
+        error instanceof GitHubTokenPoolError ||
+        (error instanceof Error &&
+          error.message === 'Could not find a user with that name.')
+      ) {
+        throw error;
       }
     }
   }
@@ -88,7 +87,9 @@ export async function getGitHubContributionDates(
   const earliest = current.contributionsCollection.contributionYears.at(-1);
   if (earliest !== undefined && earliest < 2005) years.unshift(earliest);
 
-  const past = await Promise.all(years.map((year) => fetchYear(user, year)));
+  const past = await Promise.all(
+    years.map((year) => fetchYear(user, year, current.token))
+  );
   const today = formatGitHubDate(now);
   const tomorrow = formatGitHubDate(new Date(now.getTime() + 86_400_000));
   const contributions: Record<string, number> = {};

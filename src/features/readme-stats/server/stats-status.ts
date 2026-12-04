@@ -3,18 +3,21 @@ import 'server-only';
 import { Buffer } from 'node:buffer';
 import { timingSafeEqual } from 'node:crypto';
 
-import { readmeStatsEnv, readmeStatsTokens } from '@/config/readme-stats-env';
+import { readmeStatsEnv } from '@/config/readme-stats-env';
+import { serverEnv } from '@/config/server-env';
 import { getTokenHealth } from '@/features/readme-stats/server/github-stats-data';
 
 const noStore = { headers: { 'Cache-Control': 'no-store' } };
 
 export async function getStatsUptime(request: Request) {
   let up = false;
-  for (const token of Object.values(readmeStatsTokens)) {
-    if ((await getTokenHealth(token)).status === 'valid') {
+  for (const token of serverEnv.GITHUB_TOKEN) {
+    const health = await getTokenHealth(token);
+    if (health.status === 'valid') {
       up = true;
       break;
     }
+    if ('throttled' in health) break;
   }
   const options = up
     ? { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=300' } }
@@ -50,8 +53,9 @@ export async function getStatsTokenDiagnostics(request: Request) {
     return Response.json({ error: 'Not found' }, { ...noStore, status: 404 });
   }
   const entries = await Promise.all(
-    Object.entries(readmeStatsTokens).map(
-      async ([name, token]) => [name, await getTokenHealth(token)] as const
+    serverEnv.GITHUB_TOKEN.map(
+      async (token, index) =>
+        [`PAT_${index + 1}`, await getTokenHealth(token)] as const
     )
   );
   const byStatus = (status: string) =>
