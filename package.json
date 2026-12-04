@@ -28,7 +28,7 @@
     "prepare": "husky",
     "lint-staged": "lint-staged",
     "predev": "bun run generate:assets",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && tsc6 --noEmit",
     "format:check": "prettier --check .",
     "commitlint": "commitlint"
   },
