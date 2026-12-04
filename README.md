@@ -179,6 +179,9 @@ Add URLs under `src/app` and put feature-specific code under `src/features/<feat
 Group feature files by responsibility and put provider access and credentials in
 `server`. Keep shared card rendering and options usable from both runtimes.
 Import application modules through `@/` and Node built-ins through `node:`.
+Use lowercase kebab-case for source filenames and verb-first names for scripts.
+Use the prescribed names for Next.js routes, tool configuration, and repository
+documents such as `README.md` and `LICENSE`.
 
 The streak endpoint uses Octokit GraphQL for GitHub contributions. The endpoint
 and the browser preview share the same card layout and Satori SVG renderer.

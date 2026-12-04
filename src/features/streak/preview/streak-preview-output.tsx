@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { Skeleton } from '@/components/ui/skeleton';
 import type { CardRequestParams } from '@/features/streak/card/options';
 import type { CardStats } from '@/features/streak/contribution-types';
 import { renderPreview } from '@/features/streak/preview/render-preview';
@@ -48,12 +50,16 @@ export function StreakPreviewOutput({
     };
   }, [stats, params]);
 
-  if (!preview) return null;
+  if (!preview) return <Skeleton className="aspect-[5/2] w-full max-w-lg" />;
   if (preview.type === 'error')
-    return <p role="status">Error generating preview</p>;
+    return (
+      <Alert variant="destructive">
+        <AlertDescription>Could not generate the preview.</AlertDescription>
+      </Alert>
+    );
   if (preview.type === 'json') {
     return (
-      <pre className="whitespace-pre-wrap font-mono text-xs text-emerald-600 md:text-sm dark:text-emerald-400">
+      <pre className="max-w-full self-start overflow-auto whitespace-pre-wrap font-mono text-xs text-foreground md:text-sm">
         {preview.value}
       </pre>
     );

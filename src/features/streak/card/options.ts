@@ -1,6 +1,6 @@
 // Define a type for hex color values
 // when sending HEX colors, the '#' is omitted
-export type HexValue = string;
+type HexValue = string;
 
 export interface StreakOptions {
   // Basic Properties

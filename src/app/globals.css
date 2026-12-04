@@ -1,14 +1,17 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --color-*: initial;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-control: var(--control);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
@@ -16,8 +19,10 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
@@ -30,46 +35,62 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.13 0.028 261.692);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.13 0.028 261.692);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.13 0.028 261.692);
-  --primary: oklch(0.21 0.034 264.665);
-  --primary-foreground: oklch(0.985 0.002 247.839);
-  --secondary: oklch(0.967 0.003 264.542);
-  --secondary-foreground: oklch(0.21 0.034 264.665);
-  --muted: oklch(0.967 0.003 264.542);
-  --muted-foreground: oklch(0.551 0.027 264.364);
-  --accent: oklch(0.967 0.003 264.542);
-  --accent-foreground: oklch(0.21 0.034 264.665);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.928 0.006 264.531);
-  --input: oklch(0.928 0.006 264.531);
-  --ring: oklch(0.707 0.022 261.325);
+  --radius: 0.75rem;
+  --background: #f6f8fa;
+  --foreground: #202831;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+  --primary: #175a73;
+  --primary-hover: #124a60;
+  --primary-foreground: #ffffff;
+  --secondary: #e9eff3;
+  --secondary-hover: #dce6ec;
+  --secondary-foreground: #294552;
+  --muted: #edf1f4;
+  --muted-foreground: #52606e;
+  --accent: #dceef3;
+  --accent-foreground: #234754;
+  --destructive: #ab3044;
+  --border: #d6dfe5;
+  --input: #788895;
+  --control: #ffffff;
+  --ring: #247c99;
+  --canvas: #edf2f5;
+  --canvas-dot: #c8d3dc;
 }
 
 .dark {
-  --background: oklch(0.13 0.028 261.692);
-  --foreground: oklch(0.985 0.002 247.839);
-  --card: oklch(0.21 0.034 264.665);
-  --card-foreground: oklch(0.985 0.002 247.839);
-  --popover: oklch(0.21 0.034 264.665);
-  --popover-foreground: oklch(0.985 0.002 247.839);
-  --primary: oklch(0.928 0.006 264.531);
-  --primary-foreground: oklch(0.21 0.034 264.665);
-  --secondary: oklch(0.278 0.033 256.848);
-  --secondary-foreground: oklch(0.985 0.002 247.839);
-  --muted: oklch(0.278 0.033 256.848);
-  --muted-foreground: oklch(0.707 0.022 261.325);
-  --accent: oklch(0.278 0.033 256.848);
-  --accent-foreground: oklch(0.985 0.002 247.839);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
+  --background: #181b20;
+  --foreground: #e4eaf0;
+  --card: #22262c;
+  --card-foreground: var(--foreground);
+  --popover: #2a3037;
+  --popover-foreground: var(--foreground);
+  --primary: #85c9db;
+  --primary-hover: #a2d8e5;
+  --primary-foreground: #12252b;
+  --secondary: #2b343e;
+  --secondary-hover: #364350;
+  --secondary-foreground: #d6e1eb;
+  --muted: #272e36;
+  --muted-foreground: #aeb8c3;
+  --accent: #253d47;
+  --accent-foreground: #d7f1f6;
+  --destructive: #ff9aa5;
+  --border: #3b444e;
+  --input: #6b7b89;
+  --control: #1b2026;
+  --ring: #6dbbd2;
+  --canvas: #14181d;
+  --canvas-dot: #2e353d;
+}
+
+@utility preview-surface {
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--canvas-dot) 0.8px, transparent 0.8px);
+  background-size: 16px 16px;
 }
 
 @layer base {

@@ -71,7 +71,7 @@ export const getAvailableLocales = (): string[] => {
 };
 
 export const getLocaleDisplayName = (locale: string): string => {
-  return (localeDisplayNames as Record<string, string>)[locale] || 'English';
+  return (localeDisplayNames as Record<string, string>)[locale] ?? locale;
 };
 
 export type LocaleTranslations = Record<string, string | boolean>;

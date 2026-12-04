@@ -1,4 +1,4 @@
-import CountPreview from '@/features/visitor-counter/CountPreview';
+import CountPreview from '@/features/visitor-counter/count-preview';
 
 export default function Page() {
   return <CountPreview />;

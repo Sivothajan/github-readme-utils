@@ -1,23 +1,52 @@
 'use client';
+
 import { useState } from 'react';
 
+import { PageFooter } from '@/components/layout/page-footer';
+import { PageHeader } from '@/components/layout/page-header';
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import ColorPicker from '@/components/ui/color-picker';
+import { CopyButton } from '@/components/ui/copy-button';
 
-const Home = () => {
-  const [backgroundColor, setBackgroundColor] = useState<string>('#CADBA2');
+export default function ColourPickerPage() {
+  const [colour, setColour] = useState('#CADBA2');
   return (
-    <div
-      style={{ backgroundColor }}
-      className="h-screen w-full flex flex-col items-center tracking-tight justify-center text-muted relative transition-colors duration-300 ease-in"
-    >
-      <ColorPicker
-        label="background"
-        id="backgroundColor"
-        value={backgroundColor}
-        onChange={setBackgroundColor}
+    <main className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 pt-5 sm:px-6 lg:px-8">
+      <PageHeader
+        title="Colour picker"
+        description="Try a colour and copy its HEX value."
       />
-    </div>
+      <Card className="w-full max-w-xl">
+        <CardHeader>
+          <CardTitle role="heading" aria-level={2}>
+            Colour sample
+          </CardTitle>
+          <CardAction>
+            <ColorPicker
+              label="background"
+              id="backgroundColor"
+              value={colour}
+              onChange={setColour}
+            />
+          </CardAction>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-3">
+          <div className="preview-surface h-44 overflow-hidden rounded-lg border">
+            <div className="size-full" style={{ backgroundColor: colour }} />
+          </div>
+          <div className="flex items-center justify-between gap-3 rounded-lg border bg-muted px-3 py-2">
+            <code className="text-sm">{colour}</code>
+            <CopyButton content={colour} label="HEX value" />
+          </div>
+        </CardContent>
+      </Card>
+      <PageFooter />
+    </main>
   );
-};
-
-export default Home;
+}

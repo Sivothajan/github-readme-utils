@@ -13,13 +13,14 @@
         "@octokit/graphql",
         "@t3-oss/env-nextjs",
         "clsx",
-        "motion",
         "next",
+        "next-themes",
         "react",
         "react-colorful",
         "react-dom",
         "server-only",
         "tailwind-merge",
+        "tw-animate-css",
         "zod"
       ]
     },

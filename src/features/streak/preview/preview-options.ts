@@ -76,13 +76,9 @@ export const dateFormatValues: StreakOptions['date_format'][] = [
   '[Y.]n.j',
 ];
 
-export const outputTypesValues: StreakOptions['type'][] = [
-  'svg',
-  'png',
-  'json',
-];
+export const outputTypesValues = ['svg', 'png', 'json'] as const;
 
-export const weekdays: { short: string; full: string }[] = [
+export const weekdays = [
   { short: 'Mon', full: 'Monday' },
   { short: 'Tue', full: 'Tuesday' },
   { short: 'Wed', full: 'Wednesday' },
@@ -90,4 +86,4 @@ export const weekdays: { short: string; full: string }[] = [
   { short: 'Fri', full: 'Friday' },
   { short: 'Sat', full: 'Saturday' },
   { short: 'Sun', full: 'Sunday' },
-];
+] as const;

@@ -30,7 +30,10 @@ export async function renderPreview(
   stats: CardStats,
   params: CardRequestParams
 ) {
-  const card = await prepareCardOutput(stats, params);
+  const card = await prepareCardOutput(stats, {
+    ...params,
+    disable_animations: 'true',
+  });
   if (card.type !== 'png') return card;
 
   return {

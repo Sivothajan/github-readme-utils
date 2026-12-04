@@ -4,6 +4,8 @@ import { Pipette } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { type RgbaColor, RgbaColorPicker } from 'react-colorful';
 
+import { Button } from '@/components/ui/button';
+import { Field, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import {
   Popover,
@@ -76,51 +78,44 @@ export default function ColorPicker({
     <Popover>
       <PopoverTrigger
         aria-label={`Open ${label} colour picker`}
-        className="group flex aspect-square items-center justify-center rounded-full bg-linear-to-br from-pink-300/20 via-violet-300/20 to-indigo-300/20 p-[0.2rem] md:p-[0.2vw]"
+        render={<Button type="button" variant="outline" size="icon-sm" />}
         disabled={disabled}
       >
-        <span className="flex aspect-square h-8 items-center justify-center rounded-full bg-linear-to-br from-pink-300 via-violet-300 to-indigo-300 group-focus-visible:ring-2 group-focus-visible:ring-ring md:h-[2vw]">
-          <Pipette className="aspect-square w-4 text-white md:w-[1vw]" />
-        </span>
+        <Pipette />
       </PopoverTrigger>
-      <PopoverContent
-        align="center"
-        side="top"
-        className="flex h-75 flex-col items-center justify-between"
-      >
-        <PopoverTitle className="text-xl font-medium">
-          Colour Picker
-        </PopoverTitle>
+      <PopoverContent align="center" side="top" className="gap-3 p-3">
+        <PopoverTitle>Colour Picker</PopoverTitle>
         <RgbaColorPicker
           color={color}
           onChange={handleColorChange}
-          className="aspect-square w-full!"
+          className="w-full!"
         />
-        <div className="mt-2 flex h-10 w-full items-center justify-center md:mt-[0.5vw] md:h-[2.5vw]">
-          <label htmlFor={id} className="mr-2 md:mr-[0.5vw]">
-            HEX
-          </label>
-          <Input
-            id={id}
-            className="w-full rounded-r-none tracking-widest"
-            value={value}
-            onValueChange={(nextValue) => {
-              clearTimeout(timeout.current);
-              onChange(nextValue);
-            }}
-            disabled={disabled}
-          />
-          <Input
-            aria-label="Opacity"
-            type="text"
-            inputMode="decimal"
-            value={alphaDraft ?? color.a.toFixed(2)}
-            onValueChange={handleAlphaChange}
-            onBlur={() => setAlphaDraft(undefined)}
-            className="w-20 rounded-l-none pr-0 pl-1 tracking-widest md:w-[5vw]"
-            disabled={disabled}
-          />
-        </div>
+        <FieldGroup className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-2">
+          <Field>
+            <FieldLabel htmlFor={id}>HEX</FieldLabel>
+            <Input
+              id={id}
+              value={value}
+              onValueChange={(nextValue) => {
+                clearTimeout(timeout.current);
+                onChange(nextValue);
+              }}
+              disabled={disabled}
+            />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={`${id}-opacity`}>Opacity</FieldLabel>
+            <Input
+              id={`${id}-opacity`}
+              type="text"
+              inputMode="decimal"
+              value={alphaDraft ?? color.a.toFixed(2)}
+              onValueChange={handleAlphaChange}
+              onBlur={() => setAlphaDraft(undefined)}
+              disabled={disabled}
+            />
+          </Field>
+        </FieldGroup>
       </PopoverContent>
     </Popover>
   );

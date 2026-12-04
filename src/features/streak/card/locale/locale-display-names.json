@@ -33,9 +33,11 @@
   "no": "Norwegian",
   "pl": "Polish",
   "ps": "Pashto",
+  "pt_BR": "Brazilian Portuguese",
   "ru": "Russian",
   "rw": "Kinyarwanda",
   "sa": "Sanskrit",
+  "sd_PK": "Sindhi (Pakistan)",
   "sr": "Serbian",
   "su": "Sundanese",
   "sv": "Swedish",
@@ -44,6 +46,9 @@
   "th": "Thai",
   "tr": "Turkish",
   "uk": "Ukrainian",
+  "ur_PK": "Urdu (Pakistan)",
   "vi": "Vietnamese",
-  "yo": "Yoruba"
+  "yo": "Yoruba",
+  "zh_Hans": "Simplified Chinese",
+  "zh_Hant": "Traditional Chinese"
 }

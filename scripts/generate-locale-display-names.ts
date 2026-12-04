@@ -11,26 +11,17 @@ const GREEN = '\x1b[32m';
 const CYAN = '\x1b[36m';
 const YELLOW = '\x1b[33m';
 
-// Get locales
-const availableLocales: string[] = getAvailableLocales(); // filtered for object values
-
-// Filter locales that are valid for Intl.DisplayNames
-const supported: string[] = availableLocales.filter((locale) => {
-  try {
-    // Intl.DisplayNames will throw if the locale is invalid
-    new Intl.DisplayNames(['en'], { type: 'language' }).of(locale);
-    return true;
-  } catch {
-    console.warn(`Skipping invalid locale: ${locale}`);
-    return false;
-  }
+const displayNames = new Intl.DisplayNames('en', {
+  type: 'language',
+  fallback: 'none',
 });
-
-// Build array of [locale, name]
-const rows: [string, string][] = supported.map((locale) => {
-  const name: string =
-    new Intl.DisplayNames(['en'], { type: 'language' }).of(locale) || locale;
-  return [locale, name];
+const rows = getAvailableLocales().map((locale): [string, string] => {
+  try {
+    const languageTag = locale.replaceAll('_', '-');
+    return [locale, displayNames.of(languageTag) ?? locale];
+  } catch {
+    return [locale, locale];
+  }
 });
 
 // Find max widths for console table
@@ -76,6 +67,6 @@ const outputPath = path.resolve(
   '../src/features/streak/card/locale/locale-display-names.json'
 );
 
-writeFileSync(outputPath, JSON.stringify(localeObject, null, 2), 'utf8');
+writeFileSync(outputPath, JSON.stringify(localeObject, null, 2) + '\n', 'utf8');
 // eslint-disable-next-line no-console
 console.log(`${BOLD}${GREEN}\nJSON file created: ${outputPath}${RESET}`);
