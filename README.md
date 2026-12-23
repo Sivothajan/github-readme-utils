@@ -22,6 +22,8 @@ Open a builder, preview your card, and copy its Markdown, HTML, or URL.
 | Visitor count  | `/count/octocat`                               |
 
 All cards use SVG by default. Streaks also support `type=png` and `type=json`.
+Top Languages also supports type=json at /stats/top-langs?username=octocat&type=json. JSON returns username and ranked languages (name, color, percentage), calculated with the same weights and filters as the SVG card. Percentages represent shares among displayed languages. Existing SVG links are unchanged.
+
 PNGs render at twice the card size. Set the HTML image width to the card width.
 To share a streak palette with a stats card, use `theme=streak:github-dark`.
 
