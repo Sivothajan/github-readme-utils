@@ -14,6 +14,7 @@ import {
   renderers,
 } from '@/features/readme-stats/server/stats-renderers';
 import { resolveStatsTheme } from '@/features/readme-stats/server/stats-themes';
+import { topLanguagesJson } from '@/features/readme-stats/server/top-languages-json';
 import { fetchWakaTime } from '@/features/readme-stats/server/wakatime-data';
 
 const cacheDays = {
@@ -86,8 +87,12 @@ export function statsResponseFor(card: StatsCardType) {
       disable_animations: bool('disable_animations'),
       hide_progress: bool('hide_progress'),
     };
+    const json = card === 'languages' && text('type')?.toLowerCase() === 'json';
+    let fetchingLanguageData = false;
     const headers = new Headers({
-      'Content-Type': 'image/svg+xml',
+      'Content-Type': json
+        ? 'application/json; charset=utf-8'
+        : 'image/svg+xml',
       'Cache-Control': 'no-store',
       'Content-Security-Policy':
         "default-src 'none'; style-src 'unsafe-inline'; sandbox",
@@ -125,7 +130,7 @@ export function statsResponseFor(card: StatsCardType) {
         ...(readmeStatsEnv.EXCLUDE_REPO ?? []),
         ...list('exclude_repo'),
       ]);
-      let svg: string;
+      let body: string;
       switch (card) {
         case 'stats': {
           const include_all_commits = bool('include_all_commits') ?? false;
@@ -144,7 +149,7 @@ export function statsResponseFor(card: StatsCardType) {
             exclude,
             show,
           });
-          svg = renderers.stats(data, {
+          body = renderers.stats(data, {
             ...display,
             show,
             include_all_commits,
@@ -173,12 +178,29 @@ export function statsResponseFor(card: StatsCardType) {
             throw new Error('Incorrect layout input.');
           if (params.has('stats_format') && !stats_format)
             throw new Error('Incorrect stats format.');
+          fetchingLanguageData = true;
           const data = await fetchTopLanguages(username!, {
             exclude,
             sizeWeight: number('size_weight') ?? 1,
             countWeight: number('count_weight') ?? 0,
           });
-          svg = renderers.languages(data, {
+          if (json) {
+            body = JSON.stringify(
+              topLanguagesJson(
+                username!,
+                data,
+                display.hide,
+                number('langs_count') ??
+                  (layout === 'compact' ||
+                  layout === 'pie' ||
+                  layout === 'donut-vertical'
+                    ? 6
+                    : 5)
+              )
+            );
+            break;
+          }
+          body = renderers.languages(data, {
             ...display,
             layout,
             stats_format,
@@ -187,20 +209,20 @@ export function statsResponseFor(card: StatsCardType) {
           break;
         }
         case 'pin':
-          svg = renderers.pin(await fetchRepository(username!, repo!), {
+          body = renderers.pin(await fetchRepository(username!, repo!), {
             ...shared,
             show_owner: bool('show_owner'),
             description_lines_count: number('description_lines_count'),
           });
           break;
         case 'gist':
-          svg = renderers.gist(await fetchGist(gist!), {
+          body = renderers.gist(await fetchGist(gist!), {
             ...shared,
             show_owner: bool('show_owner'),
           });
           break;
         case 'wakatime':
-          svg = renderers.wakatime(
+          body = renderers.wakatime(
             await fetchWakaTime(username!, params.get('api_domain')),
             {
               ...display,
@@ -230,12 +252,21 @@ export function statsResponseFor(card: StatsCardType) {
           `public, max-age=${seconds}, s-maxage=${seconds}, stale-while-revalidate=${day}`
         );
       }
-      return new Response(svg, { headers });
+      return new Response(body, { headers });
     } catch (error) {
       const message =
         error instanceof Error && error.constructor === Error
           ? error.message
           : 'Card data could not be loaded.';
+      if (json)
+        return new Response(
+          JSON.stringify({
+            error: fetchingLanguageData
+              ? 'Language data could not be loaded.'
+              : message,
+          }),
+          { status: fetchingLanguageData ? 502 : 400, headers }
+        );
       return new Response(renderError({ message, renderOptions: shared }), {
         headers,
       });
